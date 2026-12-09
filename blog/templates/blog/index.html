@@ -1,0 +1,12 @@
+{% extends "blog/base.html" %}
+{% block content %}
+  <h1>Publica&ccedil;&otilde;es</h1>
+  {% for post in posts %}
+    <article>
+      <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+      <p>{{ post.body|truncatewords:30 }}</p>
+    </article>
+  {% empty %}
+    <p>Nenhum post publicado ainda.</p>
+  {% endfor %}
+{% endblock %}

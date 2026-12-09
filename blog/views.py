@@ -1,10 +1,20 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
+from django.utils import timezone
 
-# Create your views here.
+from .models import Post
 
 
-from django.http import HttpResponse
+def published_posts():
+    return Post.objects.filter(
+        status=Post.Status.PUBLISHED, publish__lte=timezone.now()
+    ).select_related("author")
 
 
 def home(request):
-    return HttpResponse("Hello World")
+    posts = published_posts().order_by("-publish", "-pk")
+    return render(request, "blog/index.html", {"posts": posts})
+
+
+def post_detail(request, pk):
+    post = get_object_or_404(published_posts(), pk=pk)
+    return render(request, "blog/post_detail.html", {"post": post})

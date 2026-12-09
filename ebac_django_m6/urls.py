@@ -17,9 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from blog.views import home
+from blog.views import home, post_detail
 
 urlpatterns = [
     path("home", home, name="home"),
+    path("posts/<int:pk>/", post_detail, name="post_detail"),
     path('admin/', admin.site.urls),
 ]

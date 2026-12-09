@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Blog Django{% endblock %}</title>
+  <style>
+    body { max-width: 60rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 2rem; }
+    aside { background: #f2f5f8; padding: 1rem; align-self: start; }
+    @media (max-width: 650px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><a href="{% url 'home' %}">Blog Django</a></header>
+  <div class="layout">
+    <main>{% block content %}{% endblock %}</main>
+    {% include "blog/sidebar.html" %}
+  </div>
+</body>
+</html>

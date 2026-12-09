@@ -1,0 +1,10 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ post.title }} | Blog Django{% endblock %}
+{% block content %}
+  <article>
+    <h1>{{ post.title }}</h1>
+    <p>Por {{ post.author.username }} em {{ post.publish|date:"d/m/Y" }}</p>
+    {{ post.body|linebreaks }}
+  </article>
+  <a href="{% url 'home' %}">Voltar aos posts</a>
+{% endblock %}
